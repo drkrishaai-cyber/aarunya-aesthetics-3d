@@ -27,6 +27,7 @@ import {
   REVIEW_TOPICS,
   REVIEWS,
   TREATMENTS,
+  imgUrl,
 } from './data/clinicData';
 
 const MARQUEE_ITEMS = [
@@ -62,7 +63,7 @@ export default function App() {
         <nav className="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <a href="#top" className="flex items-center gap-3 shrink-0">
             <img
-              src="/images/logo.png"
+              src={imgUrl('logo.png')}
               alt="Aarunya Aesthetics Logo"
               className="w-10 h-10 object-contain rounded-xl bg-black/40 p-1 border border-[#e4c15a]/30"
             />
@@ -233,7 +234,7 @@ export default function App() {
               {/* Top-left Clinic Real Photo Mini-Badge */}
               <div className="absolute top-4 left-4 flex items-center gap-2.5 bg-black/55 backdrop-blur-md border border-white/15 rounded-2xl p-2 pr-3.5">
                 <img
-                  src="/images/reception-lounge.jpg"
+                  src={imgUrl('reception-lounge.jpg')}
                   alt="Aarunya Aesthetics Sage Reception"
                   className="w-10 h-10 rounded-xl object-cover"
                 />

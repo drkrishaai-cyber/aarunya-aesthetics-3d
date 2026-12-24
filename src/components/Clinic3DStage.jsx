@@ -62,6 +62,7 @@ export default function Clinic3DStage() {
     scene.add(carouselGroup);
 
     const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin('anonymous');
     const texturesCache = new Map();
 
     const buildCards = () => {

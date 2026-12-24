@@ -1,3 +1,16 @@
+const GITHUB_IMG_BASE =
+  'https://raw.githubusercontent.com/drkrishaai-cyber/aarunya-aesthetics-3d/main/public/images';
+
+export const imgUrl = (filename) => {
+  if (
+    typeof window !== 'undefined' &&
+    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
+  ) {
+    return `/images/${filename}`;
+  }
+  return `${GITHUB_IMG_BASE}/${filename}`;
+};
+
 export const CLINIC_INFO = {
   name: 'Aarunya Aesthetics',
   marathiName: 'आरुण्य एस्थेटिक्स',
@@ -37,98 +50,98 @@ export const CLINIC_PHOTOS = [
     id: 'reception-lounge',
     title: 'Signature Sage & Gold Lounge',
     category: 'Reception',
-    src: '/images/reception-lounge.jpg',
+    src: imgUrl('reception-lounge.jpg'),
     caption: 'Fluted eucalyptus reception desk with metallic gold crown-tooth emblem & warm wood floor.',
   },
   {
     id: 'skin-suite',
     title: 'Aesthetic & Laser Glow Suite',
     category: 'Skin & Laser',
-    src: '/images/skin-suite.jpg',
+    src: imgUrl('skin-suite.jpg'),
     caption: 'Dedicated skin, HydraFacial & Q-Switch laser suite with illuminated floral arches.',
   },
   {
     id: 'dental-suite',
     title: 'Precision Dental Operatory',
     category: 'Dental Suite',
-    src: '/images/dental-suite.jpg',
+    src: imgUrl('dental-suite.jpg'),
     caption: 'Modern dental chair with digital monitor, LED operatory light & calm sterile design.',
   },
   {
     id: 'dental-whitening',
     title: 'LED Teeth Whitening Bay',
     category: 'Dental Suite',
-    src: '/images/dental-whitening.jpg',
+    src: imgUrl('dental-whitening.jpg'),
     caption: 'In-clinic LED teeth whitening accelerator setup for single-visit smile brightening.',
   },
   {
     id: 'skin-chair',
     title: 'Medi-Facial & PRP Station',
     category: 'Skin & Laser',
-    src: '/images/skin-chair.jpg',
+    src: imgUrl('skin-chair.jpg'),
     caption: 'Ergonomic motorized aesthetic bed for HydraFacials, chemical peels, and hair PRP.',
   },
   {
     id: 'reception-desk',
     title: 'Boutique Welcome Counter',
     category: 'Reception',
-    src: '/images/reception-desk.jpg',
+    src: imgUrl('reception-desk.jpg'),
     caption: 'Calm, welcoming patient check-in lounge designed to melt away clinic anxiety.',
   },
   {
     id: 'doctor-cabin',
     title: 'Consultation & Smile Design Studio',
     category: 'Cabin & Care',
-    src: '/images/doctor-cabin.jpg',
+    src: imgUrl('doctor-cabin.jpg'),
     caption: 'Private treatment-planning cabin where doctors walk you through clear, ethical options.',
   },
   {
     id: 'sterilization-prep',
     title: 'Sterilization & Prep Bay',
     category: 'Cabin & Care',
-    src: '/images/sterilization-prep.jpg',
+    src: imgUrl('sterilization-prep.jpg'),
     caption: 'Spotless hygiene prep station praised across 6+ five-star Google reviews.',
   },
   {
     id: 'skin-arches',
     title: 'Laser & Serum Cart Studio',
     category: 'Skin & Laser',
-    src: '/images/skin-arches.jpg',
+    src: imgUrl('skin-arches.jpg'),
     caption: 'Curated medical-grade skincare & microneedling setup inside the aesthetics suite.',
   },
   {
     id: 'dental-consult',
     title: 'Integrated Dental + Consult Zone',
     category: 'Dental Suite',
-    src: '/images/dental-consult.jpg',
+    src: imgUrl('dental-consult.jpg'),
     caption: 'Seamless flow from diagnosis to painless procedure in one modern suite.',
   },
   {
     id: 'exterior-garland',
     title: 'Kandivali West Clinic Front',
     category: 'Exterior',
-    src: '/images/exterior-garland.jpg',
+    src: imgUrl('exterior-garland.jpg'),
     caption: 'Ground-floor access on Irani Wadi Road No. 2 with free street & on-site parking.',
   },
   {
     id: 'exterior-day',
     title: 'Storefront & Doctor Signage',
     category: 'Exterior',
-    src: '/images/exterior-day.jpg',
+    src: imgUrl('exterior-day.jpg'),
     caption: 'Easy-to-spot signage featuring Dr. Rushikesh & Dr. Rashmika Pundekar.',
   },
   {
     id: 'offer-whitening',
     title: 'Teeth Whitening Drop (₹3,000)',
     category: 'Offers',
-    src: '/images/offer-whitening.jpg',
+    src: imgUrl('offer-whitening.jpg'),
     caption: 'Inaugural Teeth Whitening special: ₹3,000/- instead of ₹5,000/-.',
   },
   {
     id: 'promo-microneedling',
     title: 'Microneedling Benefits Guide',
     category: 'Offers',
-    src: '/images/promo-microneedling.jpg',
+    src: imgUrl('promo-microneedling.jpg'),
     caption: 'Doctor-led microneedling with serums for texture, acne scars & collagen boost.',
   },
 ];
@@ -275,7 +288,7 @@ export const DOCTORS = [
     name: 'Dr. Rashmika Pundekar',
     credentials: 'BDS (MUHS) • Implantologist • Cosmetologist',
     since: 'Practicing Since 2010',
-    image: '/images/doctor-rashmika.png',
+    image: imgUrl('doctor-rashmika.png'),
     bio: 'Leads implantology, painless smile transformations, and clinical facial aesthetics—combining surgical precision with a calm, patient-first bedside manner.',
     specialties: ['Dental Implants', 'Cosmetology & Lasers', 'Smile Design', 'HydraFacial & PRP'],
   },
@@ -283,7 +296,7 @@ export const DOCTORS = [
     name: 'Dr. Rushikesh Pundekar',
     credentials: 'BDS (MUHS) • Dental & Aesthetic Surgeon',
     since: 'Practicing Since 2010',
-    image: '/images/doctor-rushikesh.png',
+    image: imgUrl('doctor-rushikesh.png'),
     bio: 'Known across Kandivali West for painless single-visit root canals, root-cause diagnostics, and clear, zero-jargon treatment plans.',
     specialties: ['Painless Root Canal', 'Zirconia Crowns', 'Oral Surgery', 'Full Mouth Rehab'],
   },
