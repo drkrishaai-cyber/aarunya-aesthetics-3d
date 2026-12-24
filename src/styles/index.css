@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #070c0a;
+  --bg-eucalyptus: #0f1d18;
+  --bg-card: rgba(18, 33, 27, 0.72);
+  --sage: #8fa89b;
+  --gold: #e4c15a;
+  --gold-light: #f8e7a8;
+  --magenta: #e83e8c;
+  --text-main: #f5f7f5;
+  --text-muted: #a6b7ae;
+  --border-glass: rgba(228, 193, 90, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-obsidian);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(22, 54, 43, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(232, 62, 140, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(228, 193, 90, 0.09) 0%, transparent 50%),
+    var(--bg-obsidian);
+  overflow-x: hidden;
+  padding-bottom: 92px;
+}
+
+.font-display {
+  font-family: 'Syne', 'Space Grotesk', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'Space Grotesk', monospace;
+}
+
+/* Text gradients */
+.text-gold-grad {
+  background: linear-gradient(125deg, #f8e7a8 0%, #e4c15a 48%, #c79a35 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-glow-grad {
+  background: linear-gradient(120deg, #ffffff 0%, #f8e7a8 45%, #ff6eb4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass cards */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(19, 36, 30, 0.78), rgba(10, 18, 15, 0.85));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.glass-gold {
+  background: linear-gradient(145deg, rgba(28, 46, 39, 0.78), rgba(12, 20, 17, 0.9));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(228, 193, 90, 0.28);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(248, 231, 168, 0.18);
+}
+
+/* 3D interactive tilt cards */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tilt-card:hover {
+  border-color: rgba(228, 193, 90, 0.45);
+  box-shadow: 0 26px 55px rgba(0, 0, 0, 0.55), 0 0 30px rgba(228, 193, 90, 0.12);
+}
+
+/* High-CTA shimmer button */
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #e4c15a 0%, #f6e199 50%, #d4a63a 100%);
+  color: #08100d;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+}
+
+.cta-shimmer:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 35px rgba(228, 193, 90, 0.36);
+}
+
+.cta-shimmer:hover::after {
+  transform: translateX(120%);
+}
+
+/* Kinetic marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle grid texture */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(143, 168, 155, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 168, 155, 0.06) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070c0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #233c32;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e4c15a;
+}
