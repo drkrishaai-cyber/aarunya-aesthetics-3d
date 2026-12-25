@@ -50,7 +50,7 @@ export default function BookingModal({ isOpen, onClose, preselectedService }) {
       onClick={onClose}
     >
       <div
-        className="glass-gold rounded-3xl max-w-lg w-full p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto"
+        className="glass-gold rounded-3xl max-w-lg w-full p-5 sm:p-8 relative max-h-[90dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -79,7 +79,7 @@ export default function BookingModal({ isOpen, onClose, preselectedService }) {
             <select
               value={service}
               onChange={(e) => setService(e.target.value)}
-              className="w-full rounded-xl bg-[#0a1410] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#e4c15a]"
+              className="w-full rounded-xl bg-[#0a1410] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-[#e4c15a]"
             >
               {SERVICE_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -98,7 +98,7 @@ export default function BookingModal({ isOpen, onClose, preselectedService }) {
               <select
                 value={daySlot}
                 onChange={(e) => setDaySlot(e.target.value)}
-                className="w-full rounded-xl bg-[#0a1410] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#e4c15a]"
+                className="w-full rounded-xl bg-[#0a1410] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-[#e4c15a]"
               >
                 <option>Today / Tomorrow</option>
                 <option>This Week (Mon–Sat)</option>
@@ -113,7 +113,7 @@ export default function BookingModal({ isOpen, onClose, preselectedService }) {
               <select
                 value={timeSlot}
                 onChange={(e) => setTimeSlot(e.target.value)}
-                className="w-full rounded-xl bg-[#0a1410] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#e4c15a]"
+                className="w-full rounded-xl bg-[#0a1410] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-[#e4c15a]"
               >
                 <option>Morning (10:00 AM – 1:00 PM)</option>
                 <option>Afternoon (1:00 PM – 5:00 PM)</option>
@@ -132,7 +132,7 @@ export default function BookingModal({ isOpen, onClose, preselectedService }) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Aayushi Shah"
-                className="w-full rounded-xl bg-[#0a1410] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#e4c15a]"
+                className="w-full rounded-xl bg-[#0a1410] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#e4c15a]"
               />
             </div>
             <div>
@@ -144,7 +144,7 @@ export default function BookingModal({ isOpen, onClose, preselectedService }) {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98XXX XXXXX"
-                className="w-full rounded-xl bg-[#0a1410] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#e4c15a]"
+                className="w-full rounded-xl bg-[#0a1410] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#e4c15a]"
               />
             </div>
           </div>

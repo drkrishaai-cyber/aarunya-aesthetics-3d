@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant hover (&:hover);
+
 :root {
   --bg-obsidian: #070c0a;
   --bg-eucalyptus: #0f1d18;
@@ -15,6 +17,7 @@
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -22,18 +25,24 @@ html {
   background: var(--bg-obsidian);
   color: var(--text-main);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100dvh;
   background:
     radial-gradient(circle at 12% 10%, rgba(22, 54, 43, 0.55) 0%, transparent 45%),
     radial-gradient(circle at 88% 18%, rgba(232, 62, 140, 0.14) 0%, transparent 40%),
     radial-gradient(circle at 50% 85%, rgba(228, 193, 90, 0.09) 0%, transparent 50%),
     var(--bg-obsidian);
-  overflow-x: hidden;
-  padding-bottom: 92px;
+  overflow-x: clip;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+section[id] {
+  scroll-margin-top: 88px;
 }
 
 .font-display {
@@ -82,9 +91,11 @@ body {
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.tilt-card:hover {
-  border-color: rgba(228, 193, 90, 0.45);
-  box-shadow: 0 26px 55px rgba(0, 0, 0, 0.55), 0 0 30px rgba(228, 193, 90, 0.12);
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card:hover {
+    border-color: rgba(228, 193, 90, 0.45);
+    box-shadow: 0 26px 55px rgba(0, 0, 0, 0.55), 0 0 30px rgba(228, 193, 90, 0.12);
+  }
 }
 
 /* High-CTA shimmer button */
@@ -133,6 +144,19 @@ body {
 
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .tilt-card,
+  .cta-shimmer {
+    transition: none;
+  }
 }
 
 /* Subtle grid texture */

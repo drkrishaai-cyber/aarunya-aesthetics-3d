@@ -11,11 +11,10 @@ import {
   Navigation,
   Phone,
   ShieldCheck,
-  Sparkles,
   Star,
   X,
 } from 'lucide-react';
-import HeroCanvas3D from './components/HeroCanvas3D';
+import HeroShowcase from './components/HeroShowcase';
 import Clinic3DStage from './components/Clinic3DStage';
 import GlowQuiz from './components/GlowQuiz';
 import BookingModal from './components/BookingModal';
@@ -42,12 +41,10 @@ const MARQUEE_ITEMS = [
 ];
 
 export default function App() {
-  const [heroVibe, setHeroVibe] = useState('gold');
   const [activeTab, setActiveTab] = useState('dental');
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [pulseCount, setPulseCount] = useState(0);
 
   const openBooking = (serviceName = '') => {
     setSelectedService(serviceName);
@@ -59,19 +56,19 @@ export default function App() {
   return (
     <div className="min-h-screen text-[#f5f7f5] relative selection:bg-[#e4c15a] selection:text-[#070c0a]">
       {/* Top Single Clean Sticky Navbar (Fixes duplicate nav bug from old site) */}
-      <header className="sticky top-0 z-40 px-4 sm:px-6 pt-3">
-        <nav className="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-          <a href="#top" className="flex items-center gap-3 shrink-0">
+      <header className="sticky top-0 z-40 px-3 sm:px-6 pt-2.5 sm:pt-3">
+        <nav className="max-w-7xl mx-auto glass-panel rounded-2xl px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+          <a href="#top" className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <img
               src={imgUrl('logo.png')}
               alt="Aarunya Aesthetics Logo"
-              className="w-10 h-10 object-contain rounded-xl bg-black/40 p-1 border border-[#e4c15a]/30"
+              className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-xl bg-black/40 p-1 border border-[#e4c15a]/30 shrink-0"
             />
-            <div>
-              <div className="font-display font-extrabold text-base sm:text-lg leading-none text-gold-grad">
+            <div className="min-w-0">
+              <div className="font-display font-extrabold text-sm sm:text-lg leading-none text-gold-grad truncate">
                 Aarunya Aesthetics
               </div>
-              <div className="text-[10px] font-mono-tech uppercase tracking-widest text-[#8fa89b] mt-1">
+              <div className="text-[9px] sm:text-[10px] font-mono-tech uppercase tracking-widest text-[#8fa89b] mt-1 truncate">
                 Dental • Skin • Hair • Laser
               </div>
             </div>
@@ -153,33 +150,33 @@ export default function App() {
         )}
       </header>
 
-      {/* HERO SECTION WITH REAL-TIME 3D SCULPTURE */}
-      <section id="top" className="relative overflow-hidden bg-grid-pattern pt-6 pb-16 sm:pt-10 sm:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      {/* HERO SECTION WITH MEANINGFUL INTERACTIVE CLINIC SHOWCASE */}
+      <section id="top" className="relative overflow-hidden bg-grid-pattern pt-5 pb-12 sm:pt-9 sm:pb-16 lg:pt-12 lg:pb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Copy & High-Intent CTAs */}
-          <div className="lg:col-span-6 space-y-6 relative z-10">
-            <div className="flex flex-wrap items-center gap-2.5">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 relative z-10 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <a
                 href="#reviews"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#e4c15a]/15 border border-[#e4c15a]/35 text-xs font-bold text-[#f8e7a8]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#e4c15a]/15 border border-[#e4c15a]/35 text-[11px] sm:text-xs font-bold text-[#f8e7a8]"
               >
-                <Star className="w-3.5 h-3.5 fill-[#e4c15a] text-[#e4c15a]" />
-                {CLINIC_INFO.rating} ★ ({CLINIC_INFO.reviewCount} Google Reviews)
+                <Star className="w-3.5 h-3.5 fill-[#e4c15a] text-[#e4c15a] shrink-0" />
+                <span>{CLINIC_INFO.rating} ★ ({CLINIC_INFO.reviewCount} Google Reviews)</span>
               </a>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono-tech text-[#a6b7ae]">
-                <MapPin className="w-3.5 h-3.5 text-[#e83e8c]" /> Kandivali West • Since 2010
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-mono-tech text-[#a6b7ae]">
+                <MapPin className="w-3.5 h-3.5 text-[#e83e8c] shrink-0" /> Kandivali West • Since 2010
               </span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-extrabold leading-[1.02] tracking-tight">
+            <h1 className="font-display text-[clamp(2.1rem,6.5vw,4rem)] font-extrabold leading-[1.03] tracking-tight">
               SMILE. SHINE.{' '}
               <span className="text-glow-grad block sm:inline">GLOW.</span>
-              <span className="block text-2xl sm:text-3xl lg:text-4xl font-bold text-[#c6d6ce] mt-3 font-sans tracking-normal">
+              <span className="block text-[clamp(1.2rem,3vw,2.1rem)] font-bold text-[#c6d6ce] mt-2.5 sm:mt-3 font-sans tracking-normal">
                 Painless Dental + Aesthetic Glow Studio
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#a6b7ae] max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-base lg:text-lg text-[#a6b7ae] max-w-xl leading-relaxed">
               Where clinical precision meets boutique calm. Experience single-visit painless root canals,
               LED teeth whitening, HydraFacials, full-body laser &amp; hair PRP under one roof—led by{' '}
               <span className="text-white font-semibold">Dr. Rushikesh &amp; Dr. Rashmika Pundekar</span>.
@@ -189,7 +186,7 @@ export default function App() {
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <button
                 onClick={() => openBooking()}
-                className="cta-shimmer px-7 py-4 rounded-2xl text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="cta-shimmer px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
               >
                 Book Instant Slot <ArrowUpRight className="w-5 h-5" />
               </button>
@@ -199,7 +196,7 @@ export default function App() {
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="px-6 py-4 rounded-2xl text-sm sm:text-base font-bold bg-[#14261f] hover:bg-[#1b3329] text-white border border-emerald-400/35 inline-flex items-center justify-center gap-2 transition"
+                className="px-6 py-3.5 sm:py-4 rounded-2xl text-sm sm:text-base font-bold bg-[#14261f] hover:bg-[#1b3329] text-white border border-emerald-400/35 inline-flex items-center justify-center gap-2 transition min-h-[48px]"
               >
                 <MessageCircle className="w-5 h-5 text-emerald-400" /> WhatsApp Express
               </a>
@@ -208,70 +205,27 @@ export default function App() {
             {/* Inaugural Offer Highlight Pill */}
             <button
               onClick={() => openBooking('LED Teeth Whitening (₹3,000 Offer)')}
-              className="w-full sm:w-auto text-left glass-panel hover:border-[#e83e8c]/50 rounded-2xl p-3.5 pr-5 flex items-center gap-3.5 transition group cursor-pointer"
+              className="w-full sm:w-auto text-left glass-panel hover:border-[#e83e8c]/50 rounded-2xl p-3 sm:p-3.5 sm:pr-5 flex items-center gap-3 sm:gap-3.5 transition group cursor-pointer"
             >
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#e83e8c] to-[#e4c15a] flex items-center justify-center text-[#070c0a] font-extrabold shrink-0">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#e83e8c] to-[#e4c15a] flex items-center justify-center text-[#070c0a] font-extrabold shrink-0">
                 ⚡
               </div>
-              <div>
-                <div className="text-xs font-mono-tech uppercase tracking-wider text-[#ff8ac0]">
+              <div className="min-w-0 flex-1">
+                <div className="text-[10px] sm:text-xs font-mono-tech uppercase tracking-wider text-[#ff8ac0]">
                   Limited Clinic Drop • Teeth Whitening
                 </div>
-                <div className="text-sm font-bold text-white flex items-center gap-2">
+                <div className="text-xs sm:text-sm font-bold text-white flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span>In-Clinic LED Whitening at ₹3,000/-</span>
                   <span className="line-through text-xs text-[#8fa89b]">₹5,000</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#e4c15a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+                  <ArrowUpRight className="w-4 h-4 text-[#e4c15a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0" />
                 </div>
               </div>
             </button>
           </div>
 
-          {/* Right Interactive 3D WebGL Sculpture Stage */}
-          <div className="lg:col-span-6 relative">
-            <div className="glass-gold rounded-[2rem] h-[400px] sm:h-[500px] relative overflow-hidden">
-              <HeroCanvas3D vibe={heroVibe} onInteract={() => setPulseCount((c) => c + 1)} />
-
-              {/* Top-left Clinic Real Photo Mini-Badge */}
-              <div className="absolute top-4 left-4 flex items-center gap-2.5 bg-black/55 backdrop-blur-md border border-white/15 rounded-2xl p-2 pr-3.5">
-                <img
-                  src={imgUrl('reception-lounge.jpg')}
-                  alt="Aarunya Aesthetics Sage Reception"
-                  className="w-10 h-10 rounded-xl object-cover"
-                />
-                <div>
-                  <div className="text-[11px] font-bold text-white">Kandivali West Studio</div>
-                  <div className="text-[10px] text-[#8fa89b] font-mono-tech">Drag 3D Orb • Tap to Pulse</div>
-                </div>
-              </div>
-
-              {/* Interactive 3D Vibe Mode Switcher */}
-              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 bg-black/60 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-mono-tech text-[#a6b7ae]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#e4c15a]" />
-                  <span>3D Vibe{pulseCount > 0 ? ` • ${pulseCount}×` : ''}:</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  {[
-                    { id: 'gold', label: 'Smile Gold', dot: 'bg-[#e4c15a]' },
-                    { id: 'rose', label: 'Skin Rose', dot: 'bg-[#e83e8c]' },
-                    { id: 'sage', label: 'Clinic Sage', dot: 'bg-emerald-400' },
-                  ].map((v) => (
-                    <button
-                      key={v.id}
-                      onClick={() => setHeroVibe(v.id)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1.5 transition cursor-pointer ${
-                        heroVibe === v.id
-                          ? 'bg-white text-[#070c0a]'
-                          : 'bg-white/10 text-white/80 hover:bg-white/20'
-                      }`}
-                    >
-                      <span className={`w-2 h-2 rounded-full ${v.dot}`} />
-                      {v.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+          {/* Right Meaningful Interactive Clinic Showcase */}
+          <div className="lg:col-span-6 relative min-w-0">
+            <HeroShowcase onBookService={(svc) => openBooking(svc)} />
           </div>
         </div>
       </section>
@@ -549,11 +503,11 @@ export default function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 glass-panel rounded-3xl overflow-hidden min-h-[360px] relative">
+          <div className="lg:col-span-7 glass-panel rounded-3xl overflow-hidden min-h-[280px] sm:min-h-[360px] relative">
             <iframe
               title="Aarunya Aesthetics Kandivali West Location"
               src="https://maps.google.com/maps?q=19.202258,72.8419194&z=16&output=embed"
-              className="w-full h-full min-h-[360px] border-0 grayscale-[20%] contrast-[1.05]"
+              className="w-full h-full min-h-[280px] sm:min-h-[360px] border-0 grayscale-[20%] contrast-[1.05]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
@@ -583,13 +537,13 @@ export default function App() {
       </footer>
 
       {/* NON-OVERLAPPING FLOATING BOTTOM GLASS CTA DOCK */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-xl">
-        <div className="glass-gold rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 shadow-2xl">
+      <div className="fixed bottom-[max(0.85rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-xl">
+        <div className="glass-gold rounded-2xl px-2.5 sm:px-3 py-2 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2 shadow-2xl">
           <button
             onClick={() => openBooking()}
-            className="cta-shimmer flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            className="cta-shimmer flex-1 py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer min-h-[42px] whitespace-nowrap"
           >
-            <Calendar className="w-4 h-4" /> Book Slot
+            <Calendar className="w-4 h-4 shrink-0" /> Book Slot
           </button>
           <a
             href={`https://wa.me/${CLINIC_INFO.phonePrimaryRaw}?text=${encodeURIComponent(
@@ -597,13 +551,13 @@ export default function App() {
             )}`}
             target="_blank"
             rel="noreferrer"
-            className="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 inline-flex items-center justify-center gap-1.5 transition"
+            className="flex-1 py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 inline-flex items-center justify-center gap-1.5 transition min-h-[42px] whitespace-nowrap"
           >
-            <MessageCircle className="w-4 h-4" /> WhatsApp
+            <MessageCircle className="w-4 h-4 shrink-0" /> WhatsApp
           </a>
           <a
             href={`tel:${CLINIC_INFO.phonePrimary.replace(/\s+/g, '')}`}
-            className="py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold bg-white/8 hover:bg-white/15 text-white border border-white/15 inline-flex items-center justify-center gap-1.5 transition"
+            className="py-2.5 px-3 sm:px-3.5 rounded-xl text-xs sm:text-sm font-bold bg-white/8 hover:bg-white/15 text-white border border-white/15 inline-flex items-center justify-center gap-1.5 transition min-h-[42px]"
             aria-label="Call Aarunya Aesthetics"
           >
             <Phone className="w-4 h-4 text-[#e4c15a]" />
@@ -613,7 +567,7 @@ export default function App() {
             href={CLINIC_INFO.googleMapsUrl}
             target="_blank"
             rel="noreferrer"
-            className="py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold bg-white/8 hover:bg-white/15 text-white border border-white/15 inline-flex items-center justify-center gap-1.5 transition"
+            className="py-2.5 px-3 sm:px-3.5 rounded-xl text-xs sm:text-sm font-bold bg-white/8 hover:bg-white/15 text-white border border-white/15 inline-flex items-center justify-center gap-1.5 transition min-h-[42px]"
             aria-label="Open Google Maps Directions"
           >
             <MapPin className="w-4 h-4 text-[#e83e8c]" />

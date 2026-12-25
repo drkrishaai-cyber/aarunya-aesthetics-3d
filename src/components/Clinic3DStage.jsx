@@ -39,7 +39,7 @@ export default function Clinic3DStage() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
-    camera.position.set(0, 0.25, 6.2);
+    camera.position.set(0, 0.25, width < 520 ? 7.4 : width < 900 ? 6.6 : 6.2);
 
     let renderer;
     try {
@@ -186,6 +186,7 @@ export default function Clinic3DStage() {
       const w = container.clientWidth || 900;
       const h = container.clientHeight || 430;
       camera.aspect = w / h;
+      camera.position.z = w < 520 ? 7.4 : w < 900 ? 6.6 : 6.2;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -268,8 +269,8 @@ export default function Clinic3DStage() {
       </div>
 
       {/* 3D WebGL Carousel Container */}
-      <div className="glass-gold rounded-3xl overflow-hidden relative">
-        <div ref={mountRef} className="w-full h-[340px] sm:h-[430px] relative select-none" />
+      <div className="glass-gold rounded-2xl sm:rounded-3xl overflow-hidden relative">
+        <div ref={mountRef} className="w-full h-[260px] sm:h-[360px] md:h-[410px] lg:h-[440px] relative select-none" />
 
         {/* Overlay Controls */}
         <div className="absolute top-4 right-4 flex items-center gap-2">
@@ -352,7 +353,7 @@ export default function Clinic3DStage() {
             <img
               src={lightboxPhoto.src}
               alt={lightboxPhoto.title}
-              className="w-full max-h-[75vh] object-contain bg-black"
+              className="w-full max-h-[72dvh] object-contain bg-black"
             />
             <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#09110e]">
               <div>
